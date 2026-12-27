@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>MORII — 穿得自在，也穿得喜欢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f3ee;
+      --ink: #24271f;
+      --muted: #77796f;
+      --line: #deddd5;
+      --green: #425744;
+      --serif: "Noto Serif SC", Georgia, serif;
+      --sans: "DM Sans", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; }
+    .announcement {
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 7px 16px;
+      background: var(--green);
+      color: #f7f5ef;
+      font-size: 10px;
+      letter-spacing: .11em;
+    }
+    .header {
+      height: 76px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 6.2%;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a, .header-action {
+      font-size: 11px;
+      letter-spacing: .045em;
+      transition: opacity .2s;
+    }
+    .nav a:hover, .header-action:hover { opacity: .55; }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      padding-left: .2em;
+    }
+    .header-actions { display: flex; justify-content: flex-end; gap: 21px; }
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: none;
+      padding: 8px 0;
+    }
+    .bag-count { color: var(--muted); }
+
+    .hero {
+      min-height: 510px;
+      height: min(60vw, 690px);
+      max-height: 690px;
+      margin: 18px 2.1% 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e8e5dc;
+      overflow: hidden;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 7% 12%;
+    }
+    .eyebrow {
+      margin: 0 0 24px;
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 510px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5.2vw, 70px);
+      font-weight: 400;
+      letter-spacing: .07em;
+      line-height: 1.42;
+    }
+    .hero-description {
+      margin: 19px 0 30px;
+      color: #66695f;
+      font-size: 12px;
+      letter-spacing: .055em;
+      line-height: 2;
+    }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      border-bottom: 1px solid var(--ink);
+      padding: 0 0 10px;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+    .primary-link span { font-size: 16px; transition: transform .2s; }
+    .primary-link:hover span { transform: translateX(5px); }
+    .hero-image {
+      min-height: 100%;
+      background: #c7c7b9 url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=85") center 42% / cover;
+    }
+    .hero-note {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 2.4% 0;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .13em;
+    }
+
+    .section { padding: 104px 8% 100px; }
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: .1em;
+    }
+    .section-heading p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 13px;
+      font-size: 10px;
+      letter-spacing: .06em;
+      transition: all .2s;
+    }
+    .filter:hover, .filter.active {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .product { min-width: 0; }
+    .product-image {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #e6e3dc;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .product:hover .product-image img { transform: scale(1.045); }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 8px;
+      background: var(--paper);
+      font-size: 9px;
+      letter-spacing: .07em;
+    }
+    .favorite {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(245,243,238,.86);
+      font-size: 19px;
+      transition: color .2s, transform .2s;
+    }
+    .favorite:hover { transform: scale(1.08); }
+    .favorite[aria-pressed="true"] { color: #a84c43; }
+    .product-info { padding: 14px 1px 0; }
+    .product-name {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .05em;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .product-description {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.8;
+    }
+    .price { color: var(--ink); }
+    .swatches { display: flex; gap: 5px; align-items: center; }
+    .swatch { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+
+    .upload-section { padding-top: 0; }
+    .upload-panel {
+      display: grid;
+      grid-template-columns: minmax(220px, .85fr) 1.15fr;
+      gap: 38px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background: #efede6;
+    }
+    .upload-area {
+      position: relative;
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px dashed #aaa99e;
+      background: #e7e4dc;
+      text-align: center;
+    }
+    .upload-area input {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .upload-prompt { padding: 24px; color: var(--muted); pointer-events: none; }
+    .upload-icon { display: block; margin-bottom: 14px; color: var(--green); font-size: 28px; }
+    .upload-prompt strong {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+    .upload-prompt span { font-size: 10px; line-height: 1.8; }
+    .upload-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #e7e4dc;
+    }
+    .upload-fields { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 18px 14px; }
+    .field { display: grid; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 10px; letter-spacing: .08em; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid #d2d0c8;
+      border-radius: 0;
+      background: #f8f7f2;
+      color: var(--ink);
+      padding: 12px;
+      font: inherit;
+      font-size: 11px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); }
+    .field textarea { min-height: 98px; resize: vertical; line-height: 1.7; }
+    .upload-submit {
+      grid-column: 1 / -1;
+      justify-self: start;
+      border: 0;
+      background: var(--green);
+      color: white;
+      padding: 13px 24px;
+      font-size: 10px;
+      letter-spacing: .1em;
+      transition: background .2s;
+    }
+    .upload-submit:hover { background: #304532; }
+
+    .story {
+      min-height: 450px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e8e5dc;
+    }
+    .story-image {
+      min-height: 450px;
+      background: #d4d1c7 url("https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1300&q=85") center 38% / cover;
+    }
+    .story-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12% 13%;
+    }
+    .story-copy h2 {
+      max-width: 420px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 43px);
+      font-weight: 400;
+      letter-spacing: .08em;
+      line-height: 1.6;
+    }
+    .story-copy p:not(.eyebrow) {
+      max-width: 370px;
+      margin: 20px 0 27px;
+      color: #66695f;
+      font-size: 11px;
+      letter-spacing: .06em;
+      line-height: 2.2;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 54px 9%;
+      border-bottom: 1px solid var(--line);
+    }
+    .value { text-align: center; padding: 0 18px; }
+    .value + .value { border-left: 1px solid var(--line); }
+    .value strong {
+      display: block;
+      margin-bottom: 11px;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .13em;
+    }
+    .value span { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 8%;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+    .footer .wordmark { color: var(--ink); font-size: 20px; }
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 22px;
+      bottom: 22px;
+      padding: 13px 18px;
+      background: var(--ink);
+      color: white;
+      font-size: 11px;
+      letter-spacing: .06em;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .header { height: 64px; padding: 0 5%; }
+      .nav { gap: 15px; }
+      .nav a { font-size: 10px; }
+      .nav a:nth-child(3), .nav a:nth-child(4), .search-action { display: none; }
+      .wordmark { font-size: 21px; }
+      .header-actions { gap: 12px; }
+      .header-action { font-size: 10px; }
+      .hero { min-height: 0; height: auto; margin: 10px 2%; grid-template-columns: 1fr; }
+      .hero-copy { min-height: 340px; padding: 48px 9%; }
+      .hero h1 { font-size: clamp(37px, 10vw, 57px); }
+      .hero-image { min-height: 390px; }
+      .hero-note { padding-inline: 4%; }
+      .section { padding: 72px 5% 68px; }
+      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 25px; }
+      .section-heading h2 { font-size: 27px; }
+      .filters { gap: 2px; margin-left: -12px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 12px; }
+      .product-name { font-size: 12px; }
+      .upload-panel { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+      .upload-area { min-height: 260px; }
+      .upload-fields { gap: 14px 10px; }
+      .story { grid-template-columns: 1fr; }
+      .story-image { min-height: 390px; }
+      .story-copy { min-height: 350px; padding: 55px 9%; }
+      .values { padding: 37px 4%; }
+      .value { padding: 0 8px; }
+      .value strong { font-size: 11px; }
+      .value span { font-size: 9px; line-height: 1.8; }
+      .footer { padding: 29px 5%; flex-wrap: wrap; }
+    }
+    @media (max-width: 390px) {
+      .nav { gap: 10px; }
+      .nav a { font-size: 9px; }
+      .header-actions { gap: 7px; }
+      .header-action { font-size: 9px; }
+      .products { gap: 24px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">满 ¥399 包邮 · 新会员首单立减 ¥30</div>
+  <header class="header">
+    <nav class="nav" aria-label="主导航">
+      <a href="#new">新品</a>
+      <a href="#new" data-category-link="上衣">上衣</a>
+      <a href="#new" data-category-link="连衣裙">连衣裙</a>
+      <a href="#upload">上传商品</a>
+    </nav>
+    <a class="wordmark" href="#" aria-label="MORII 首页">MORII</a>
+    <div class="header-actions">
+      <button class="header-action search-action" type="button" aria-label="搜索" id="searchButton">⌕ <span>搜索</span></button>
+      <button class="header-action" type="button" aria-label="收藏">♡ <span>收藏</span></button>
+      <button class="header-action" type="button" aria-label="购物袋">购物袋 <span class="bag-count" id="bagCount">(0)</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="春日上新">
+      <div class="hero-copy">
+        <p class="eyebrow">Spring / Summer 2025</p>
+        <h1>把日子<br>穿成喜欢的样子</h1>
+        <p class="hero-description">轻盈面料，自在廓形<br>为每一个普通日子，留一点柔软。</p>
+        <a class="primary-link" href="#new">探索春日系列 <span>→</span></a>
+      </div>
+      <div class="hero-image" role="img" aria-label="春日街头穿搭的模特"></div>
+    </section>
+    <div class="hero-note"><span>自在日常 · MORII STUDIO</span><span>01 / 03</span></div>
+
+    <section class="section" id="new">
+      <div class="section-heading">
+        <div>
+          <h2>本周精选</h2>
+          <p>从容穿搭，刚刚好</p>
+        </div>
+        <div class="filters" role="group" aria-label="商品分类">
+          <button class="filter active" type="button" data-filter="全部">全部</button>
+          <button class="filter" type="button" data-filter="上衣">上衣</button>
+          <button class="filter" type="button" data-filter="连衣裙">连衣裙</button>
+          <button class="filter" type="button" data-filter="下装">下装</button>
+        </div>
+      </div>
+      <div class="products" id="products">
+        <article class="product" data-category="上衣">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=850&q=85" alt="奶油白宽松棉麻衬衫" loading="lazy">
+            <span class="badge">NEW IN</span>
+            <button class="favorite" type="button" aria-label="收藏云感棉麻衬衫" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-info"><h3 class="product-name">云感棉麻衬衫</h3><div class="product-meta"><span>轻柔棉麻 · 宽松版型</span><span class="price">¥ 329</span></div><p class="product-description">轻薄棉麻触感清爽，宽松剪裁适合日常叠穿。</p></div>
+        </article>
+        <article class="product" data-category="连衣裙">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=850&q=85" alt="自然垂坠的浅色日常连衣裙" loading="lazy">
+            <span class="badge">BESTSELLER</span>
+            <button class="favorite" type="button" aria-label="收藏漫游亚麻连衣裙" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-info"><h3 class="product-name">漫游亚麻连衣裙</h3><div class="product-meta"><span>法国亚麻 · 自然垂坠</span><span class="price">¥ 459</span></div><p class="product-description">自然收腰与柔软垂坠裙摆，让轻松和优雅刚好相遇。</p></div>
+        </article>
+        <article class="product" data-category="上衣">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=850&q=85" alt="简洁柔软的浅色针织开衫" loading="lazy">
+            <button class="favorite" type="button" aria-label="收藏微风针织开衫" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-info"><h3 class="product-name">微风针织开衫</h3><div class="product-meta"><span>亲肤针织 · 透气轻薄</span><span class="price">¥ 389</span></div><p class="product-description">柔软亲肤的轻薄针织，春日微凉时自在披上。</p></div>
+        </article>
+        <article class="product" data-category="下装">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=850&q=85" alt="垂感米色高腰阔腿长裤" loading="lazy">
+            <span class="badge">LIMITED</span>
+            <button class="favorite" type="button" aria-label="收藏漫步阔腿长裤" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-info"><h3 class="product-name">漫步阔腿长裤</h3><div class="product-meta"><span>垂感天丝 · 高腰直筒</span><span class="price">¥ 359</span></div><p class="product-description">高腰直筒版型修饰比例，垂感面料舒适不拘束。</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section upload-section" id="upload">
+      <div class="section-heading">
+        <div>
+          <h2>添加一件新品</h2>
+          <p>上传商品图片，填写介绍，让灵感加入精选</p>
+        </div>
+      </div>
+      <form class="upload-panel" id="productForm">
+        <div class="upload-area">
+          <input id="productImage" name="image" type="file" accept="image/*" aria-label="选择服装产品图片" required>
+          <div class="upload-prompt" id="uploadPrompt">
+            <span class="upload-icon">＋</span>
+            <strong>点击上传产品图片</strong>
+            <span>支持 JPG、PNG、WEBP<br>建议使用清晰的商品图</span>
+          </div>
+          <img class="upload-preview" id="uploadPreview" alt="产品图片预览" hidden>
+        </div>
+        <div class="upload-fields">
+          <div class="field">
+            <label for="productName">产品名称 *</label>
+            <input id="productName" name="name" type="text" placeholder="例如：柔软棉麻衬衫" required maxlength="40">
+          </div>
+          <div class="field">
+            <label for="productPrice">价格（元）*</label>
+            <input id="productPrice" name="price" type="number" min="0" step="0.01" placeholder="329" required>
+          </div>
+          <div class="field">
+            <label for="productCategory">产品分类 *</label>
+            <select id="productCategory" name="category" required>
+              <option value="上衣">上衣</option>
+              <option value="连衣裙">连衣裙</option>
+              <option value="下装">下装</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="productMaterial">面料 / 特点</label>
+            <input id="productMaterial" name="material" type="text" placeholder="例如：轻柔棉麻 · 宽松版型" maxlength="50">
+          </div>
+          <div class="field full">
+            <label for="productDescription">产品描述 *</label>
+            <textarea id="productDescription" name="description" placeholder="介绍面料质感、版型特点与穿着场景…" required maxlength="240"></textarea>
+          </div>
+          <button class="upload-submit" type="submit">添加到商品展示 →</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="story" id="about">
+      <div class="story-image" role="img" aria-label="自然光线中的日常穿搭"></div>
+      <div class="story-copy">
+        <p class="eyebrow">The MORII way</p>
+        <h2>衣服不必喧哗，<br>舒服就很好。</h2>
+        <p>我们相信，好的衣服会陪你走过很多平常的日子。认真挑选天然触感与自在剪裁，让每一次穿上，都像回到自己。</p>
+        <a class="primary-link" href="#values">关于 MORII <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="values" id="values" aria-label="品牌理念">
+      <div class="value"><strong>天然好面料</strong><span>亲肤透气，经得起日常穿着</span></div>
+      <div class="value"><strong>自在好版型</strong><span>舒适松弛，不被衣服定义</span></div>
+      <div class="value"><strong>认真做日常</strong><span>少一点负担，多一点长久</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="#" aria-label="MORII 首页">MORII</a>
+    <span>穿得自在，也穿得喜欢。</span>
+    <span>© 2025 MORII STUDIO</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const productList = document.querySelector("#products");
+    const getProducts = () => [...productList.querySelectorAll(".product")];
+    const filters = [...document.querySelectorAll(".filter")];
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+    let activeFilter = "全部";
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function filterProducts(category) {
+      activeFilter = category;
+      filters.forEach((button) => {
+        const selected = button.dataset.filter === category;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      getProducts().forEach((product) => {
+        product.hidden = category !== "全部" && product.dataset.category !== category;
+      });
+    }
+
+    filters.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+      button.addEventListener("click", () => filterProducts(button.dataset.filter));
+    });
+    document.querySelectorAll("[data-category-link]").forEach((link) => {
+      link.addEventListener("click", () => filterProducts(link.dataset.categoryLink));
+    });
+
+    productList.addEventListener("click", (event) => {
+      const button = event.target.closest(".favorite");
+      if (!button) return;
+      const saved = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(saved));
+      button.textContent = saved ? "♥" : "♡";
+      showToast(saved ? "已加入心愿清单" : "已从心愿清单移除");
+    });
+
+    let bagCount = 0;
+    document.querySelector('[aria-label="购物袋"]').addEventListener("click", () => {
+      bagCount += 1;
+      document.querySelector("#bagCount").textContent = `(${bagCount})`;
+      showToast("已为你打开购物袋");
+    });
+
+    document.querySelector("#searchButton").addEventListener("click", () => {
+      const query = window.prompt("想找哪一件？试试：衬衫、连衣裙、长裤");
+      if (query === null || !query.trim()) return;
+      const normalizedQuery = query.trim().toLowerCase();
+      const products = getProducts();
+      const matches = products.filter((product) => product.textContent.toLowerCase().includes(normalizedQuery));
+      products.forEach((product) => { product.hidden = !matches.includes(product); });
+      activeFilter = "全部";
+      filters.forEach((button) => {
+        const selected = button.dataset.filter === "全部";
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      document.querySelector("#new").scrollIntoView({ behavior: "smooth" });
+      showToast(matches.length ? `找到 ${matches.length} 件单品` : "没有找到相关单品");
+    });
+
+    const imageInput = document.querySelector("#productImage");
+    const imagePreview = document.querySelector("#uploadPreview");
+    const uploadPrompt = document.querySelector("#uploadPrompt");
+    let selectedImageUrl = "";
+
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        imageInput.value = "";
+        showToast("请选择图片文件");
+        return;
+      }
+      if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+      selectedImageUrl = URL.createObjectURL(file);
+      imagePreview.src = selectedImageUrl;
+      imagePreview.hidden = false;
+      uploadPrompt.hidden = true;
+    });
+
+    document.querySelector("#productForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      if (!selectedImageUrl) {
+        showToast("请先上传产品图片");
+        return;
+      }
+
+      const formData = new FormData(form);
+      const imageFile = formData.get("image");
+      const name = String(formData.get("name")).trim();
+      const category = String(formData.get("category"));
+      const material = String(formData.get("material")).trim() || "日常精选";
+      const description = String(formData.get("description")).trim();
+      const price = Number(formData.get("price"));
+      const card = document.createElement("article");
+      card.className = "product";
+      card.dataset.category = category;
+
+      const imageFrame = document.createElement("div");
+      imageFrame.className = "product-image";
+      const image = document.createElement("img");
+      image.src = URL.createObjectURL(imageFile);
+      image.alt = name;
+      const favorite = document.createElement("button");
+      favorite.className = "favorite";
+      favorite.type = "button";
+      favorite.setAttribute("aria-label", `收藏${name}`);
+      favorite.setAttribute("aria-pressed", "false");
+      favorite.textContent = "♡";
+      imageFrame.append(image, favorite);
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+      const title = document.createElement("h3");
+      title.className = "product-name";
+      title.textContent = name;
+      const meta = document.createElement("div");
+      meta.className = "product-meta";
+      const materialText = document.createElement("span");
+      materialText.textContent = material;
+      const priceText = document.createElement("span");
+      priceText.className = "price";
+      priceText.textContent = `¥ ${price.toFixed(2)}`;
+      meta.append(materialText, priceText);
+      const descriptionText = document.createElement("p");
+      descriptionText.className = "product-description";
+      descriptionText.textContent = description;
+      info.append(title, meta, descriptionText);
+      card.append(imageFrame, info);
+      productList.prepend(card);
+      filterProducts(activeFilter);
+      form.reset();
+      imagePreview.removeAttribute("src");
+      imagePreview.hidden = true;
+      uploadPrompt.hidden = false;
+      URL.revokeObjectURL(selectedImageUrl);
+      selectedImageUrl = "";
+      document.querySelector("#new").scrollIntoView({ behavior: "smooth" });
+      showToast("新品已添加到商品展示");
+    });
+  </script>
+</body>
+</html>
